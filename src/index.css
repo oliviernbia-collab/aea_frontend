@@ -19,6 +19,11 @@ html, body, #root {
   height: 100%;
 }
 
+/* Defilement doux vers les ancres (#actions, #actualites...) de la page d'accueil */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
