@@ -179,19 +179,28 @@ function TitreSection({ surtitre, titre, texte }) {
   );
 }
 
-// Image d'actualite : l'image entiere est toujours visible (object-contain), posee sur une copie
-// floutee d'elle-meme qui remplit le cadre. Ainsi une affiche en portrait comme une photo en
-// paysage s'affichent sans etre rognees ni entourees de bandes grises, quelle que soit la largeur.
+// Image d'actualite. Les visuels publies sont surtout des affiches en portrait (9:16 et plus) :
+// - sur telephone (1 colonne), l'image occupe toute la largeur dans ses vraies proportions, plafonnee
+//   a 75 % de la hauteur d'ecran pour ne pas devenir interminable ;
+// - a partir de sm (grille), cadre portrait 4:5 commun pour aligner les cartes.
+// Dans les deux cas l'image reste entiere (object-contain) ; s'il reste de la place autour, elle
+// est comblee par une copie floutee de l'image plutot que par des bandes grises.
 function ImageActualite({ src, alt }) {
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-900">
-      <img src={src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl opacity-60" />
+    <div className="relative w-full overflow-hidden bg-slate-900 sm:aspect-[4/5]">
+      <img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
+      />
       <img
         src={src}
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="relative h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+        className="relative mx-auto block h-auto max-h-[75vh] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02] sm:h-full sm:max-h-none"
       />
     </div>
   );
@@ -386,7 +395,7 @@ export default function AccueilPublic() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[0, 1, 2].map((i) => (
                 <div key={i} className="animate-pulse overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-800">
-                  <div className="aspect-[4/3] bg-slate-200 dark:bg-slate-700" />
+                  <div className="aspect-[4/5] bg-slate-200 dark:bg-slate-700" />
                   <div className="space-y-2 p-5">
                     <div className="h-3 w-1/3 rounded bg-slate-200 dark:bg-slate-700" />
                     <div className="h-4 w-3/4 rounded bg-slate-200 dark:bg-slate-700" />
